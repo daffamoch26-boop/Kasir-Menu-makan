@@ -1,0 +1,118 @@
+#include <iostream>
+#include <string>
+#include <sstream>
+using namespace std;
+
+int main() {
+    string makanan[5] = {
+        "Soto", "Rawon", "Pecel", "Teh", "Kopi"
+    };
+
+    int harga[5] = {
+        15000, 20000, 1000, 3000, 5000
+    };
+
+    int porsi[5] = {0, 0, 0, 0, 0};
+    int subtotal[5] = {0, 0, 0, 0, 0};
+
+    int pilih, jumlah;
+    int total, diskon, total_bayar;
+
+    string input_menu;
+    string tambahan;
+
+    cout << "==================================" << endl;
+    cout << "         MINI KASIR MAKANAN" << endl;
+    cout << "==================================" << endl;
+
+    cout << "\nDAFTAR MENU MAKANAN" << endl;
+
+    for (int i = 0; i < 5; i++) {
+        cout << i + 1 << ". " << makanan[i]
+             << " - Rp" << harga[i] << endl;
+    }
+
+    do {
+        cout << "\nPilih nomor menu (pisahkan dengan spasi): ";
+        getline(cin, input_menu);
+
+        stringstream ss(input_menu);
+        bool ada_menu = false;
+
+        while (ss >> pilih) {
+            if (pilih < 1 || pilih > 5) {
+                cout << "Nomor menu " << pilih
+                     << " tidak tersedia!" << endl;
+                continue;
+            }
+
+            cout << "Masukkan jumlah porsi "
+                 << makanan[pilih - 1] << ": ";
+            cin >> jumlah;
+            cin.ignore(1000, '\n');
+
+            if (jumlah <= 0) {
+                cout << "Jumlah harus lebih dari 0!" << endl;
+                continue;
+            }
+
+            porsi[pilih - 1] += jumlah;
+
+            subtotal[pilih - 1] =
+                harga[pilih - 1] * porsi[pilih - 1];
+
+            ada_menu = true;
+        }
+
+        if (!ada_menu) {
+            cout << "Masukkan nomor menu yang benar!" << endl;
+            continue;
+        }
+
+        cout << "\nApakah ada tambahan lagi? (Iya/Tidak): ";
+        getline(cin, tambahan);
+
+    } while (tambahan == "Iya" || tambahan == "iya");
+
+    total = 0;
+    diskon = 0;
+
+    for (int i = 0; i < 5; i++) {
+        total += subtotal[i];
+    }
+
+    if (total > 50000) {
+        diskon = total * 20 / 100;
+    }
+
+    total_bayar = total - diskon;
+
+    cout << "\n==================================" << endl;
+    cout << "          STRUK PEMBAYARAN" << endl;
+    cout << "==================================" << endl;
+
+    for (int i = 0; i < 5; i++) {
+        if (porsi[i] > 0) {
+            cout << makanan[i] << endl;
+            cout << "Jumlah   : " << porsi[i] << endl;
+            cout << "Subtotal : Rp" << subtotal[i] << endl;
+        }
+    }
+
+    cout << "----------------------------------" << endl;
+    cout << "Total Belanja : Rp" << total << endl;
+
+    if (total > 50000) {
+        cout << "Keterangan : Mendapatkan diskon 20% jika belanja di atas 50rb" << endl;
+    } else {
+        cout << "Keterangan : Belanja di bawah atau sama dengan 50rb, tidak mendapat diskon" << endl;
+    }
+
+    cout << "Diskon        : Rp" << diskon << endl;
+    cout << "Total Bayar   : Rp" << total_bayar << endl;
+    cout << "==================================" << endl;
+
+    cout << "\nTerima kasih sudah berbelanja!" << endl;
+
+    return 0;
+}
